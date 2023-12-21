@@ -8,8 +8,8 @@ if ms.online:
   # Bedrock specific attribute:
   if ms.gamemode:
     print('Game mode: %s' % ms.gamemode)
-  print('Message of the day: %s' % ms.motd)
-  print('Message of the day without formatting: %s' % ms.stripped_motd)
+  #print('Message of the day: %s' % ms.motd)
+  #print('Message of the day without formatting: %s' % ms.stripped_motd)
   print('Latency: %sms' % ms.latency)
   print('Connected using protocol: %s' % ms.slp_protocol)
 else:
