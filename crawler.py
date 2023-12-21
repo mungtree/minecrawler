@@ -33,14 +33,15 @@ for idx, target in enumerate(targets):
     ms = minestat.MineStat(address=target[0], port=int(target[1]), timeout=3, query_protocol=minestat.SlpProtocols.JSON)
     if ms.online:
         result = ""
-        result += f"\nOnline: {target[0]}\n"
-        result += '\tServer is online running version %s with %s out of %s players.\n' % (ms.version, ms.current_players, ms.max_players)
-    # Bedrock-specific attribute:
+        result += f"{target[0]}\t"
+        result += '%s\t%s/%s\t' % (ms.version, ms.current_players, ms.max_players)
+        result += ('%s\t' % ms.slp_protocol)
+        result += ('%sms\t' % ms.latency)
+        # Bedrock-specific attribute:
         if ms.gamemode:
-            result += '\t[Bedrock] Game mode: %s\n' % ms.gamemode
-        result += ('\tMOTD: %s\n' % ms.motd)
-        result += ('\tLatency: %sms\n' % ms.latency)
-        result += ('\tConnected using protocol: %s\n' % ms.slp_protocol)
+            result += 'BEDROCK-%s\t' % ms.gamemode
+        result += ('\n!MOTD!\n%s\n!MOTD!\n' % ms.motd)
+
         with open('servers.txt', 'a+') as servers:
             servers.write(result)
         print(result)
