@@ -10,6 +10,12 @@ SERVERS_FILE = 'servers.txt'
 SCAN_FILE = 'scan.txt'
 TIMEOUT = 2
 
+def create_files():
+    open(SEEN_FILE, 'a+').close()
+    open(SERVERS_FILE, 'a+').close()
+    open(SCAN_FILE, 'a+').close()
+    
+
 def scan_ip(target):
     ms = minestat.MineStat(address=target[0], port=int(target[1]), timeout=TIMEOUT, query_protocol=minestat.SlpProtocols.JSON)
     
@@ -27,6 +33,7 @@ def scan_ip(target):
 
 def run():
     print("Starting")
+    create_files()
     # init threadpool
     pool = ThreadPool(THREADS)
     
