@@ -8,7 +8,7 @@ THREADS = 1000
 SEEN_FILE = 'seen.txt'
 SERVERS_FILE = 'servers.txt'
 SCAN_FILE = 'scan.txt'
-TIMEOUT = 2
+TIMEOUT = 5
 
 def create_files():
     open(SEEN_FILE, 'a+').close()
@@ -23,10 +23,11 @@ def scan_ip(target):
     if ms.online:
         res += (f"{target[0]}\t")
         res += ('%s\t%s/%s\t' % (ms.version, ms.current_players, ms.max_players))
-        res += ('%s\n' % ms.slp_protocol)
+        res += ('%s\t' % ms.slp_protocol)
         #res.append('\tMOTD: %s\n' % ms.motd)
-        res.append('%sms\t' % ms.latency)
-        print(res)
+        res += ('%sms\n' % ms.latency)
+        if ms.current_players != 0:
+            print(res)
         return res
     else:
         return None
