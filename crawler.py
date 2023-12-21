@@ -11,26 +11,17 @@ SCAN_FILE = 'scan.txt'
 TIMEOUT = 2
 
 def scan_ip(target):
-    #print(f"Scanning {target[0]}")
     ms = minestat.MineStat(address=target[0], port=int(target[1]), timeout=TIMEOUT, query_protocol=minestat.SlpProtocols.JSON)
     
-    res = []
+    res = ""
     if ms.online:
-        res.append(f"\nOnline: {target[0]}\n")
-        res.append('\tServer is online running version %s with %s out of %s players.\n' % (ms.version, ms.current_players, ms.max_players))
-        
-    # Bedrock-specific attribute:
-        if ms.gamemode:
-            res.append('\t[Bedrock] Game mode: %s\n' % ms.gamemode)
-            
+        res += (f"{target[0]}\t")
+        res += ('%s\t%s/%s\t' % (ms.version, ms.current_players, ms.max_players))
+        res += ('%s\n' % ms.slp_protocol)
         #res.append('\tMOTD: %s\n' % ms.motd)
-        res.append('\tLatency: %sms\n' % ms.latency)
-        res.append('\tConnected using protocol: %s\n' % ms.slp_protocol)
-        
-        res_out = "".join(res)
-        
-        #print(res_out)
-        return res_out
+        res.append('%sms\t' % ms.latency)
+        print(res)
+        return res
     else:
         return None
 
