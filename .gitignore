@@ -164,3 +164,4 @@ scan.txt
 scan.xml
 seen.txt
 servers.txt
+.env.json
