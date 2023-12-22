@@ -1,0 +1,10 @@
+# pylint: disable=E0213
+from app.models.base import CustomBase
+
+class IPOut(CustomBase):
+    ip: str
+    port: int
+    version: str
+    active_players: int
+    up_count: int
+    whitelisted: bool

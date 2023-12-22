@@ -2,6 +2,7 @@ from time import sleep
 import minestat
 from multiprocessing.dummy import Pool as ThreadPool
 import atexit
+from backend.main import run_coreserver # runs the backend commections
 
 # global vars
 THREADS = 1000
