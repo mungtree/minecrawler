@@ -40,18 +40,24 @@ def load_files():
 def save_new_data():
     global new_seen
     global found_servers
-    if len(new_seen) > 0:
-        with open(SEEN_FILE, 'a+') as fseen:
-            fseen.writelines(new_seen)
-            new_seen = []
-    if len(found_servers) > 0:
-        with open(SERVERS_FILE, 'a+') as fserver:
-            fserver.writelines(found_servers)
-            found_servers = []
-                    
+    try:
+        if len(new_seen) > 0:
+            with open(SEEN_FILE, 'a+') as fseen:
+                fseen.writelines(new_seen)
+                new_seen = []
+        if len(found_servers) > 0:
+            with open(SERVERS_FILE, 'a+') as fserver:
+                fserver.writelines(found_servers)
+                found_servers = []
+    except:
+        print("Error Saving New Data")
+        return
 
 
 def scan_ip(target):
+    global found
+    global new_seen
+    global found_servers
     new_seen.append(target[0] + '\n')
     try:
         ms = minestat.MineStat(address=target[0], port=int(target[1]), timeout=TIMEOUT, query_protocol=minestat.SlpProtocols.ALL)
