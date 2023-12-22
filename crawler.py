@@ -1,3 +1,4 @@
+from typing import List, Tuple
 from time import sleep
 import minestat
 from multiprocessing.dummy import Pool as ThreadPool
@@ -9,99 +10,81 @@ SEEN_FILE = 'seen.txt'
 SERVERS_FILE = 'servers.txt'
 SCAN_FILE = 'scan.txt'
 TIMEOUT = 5
+found_servers = []
+found = 0
+scan_list = []
+seen = set()
+new_seen = []
 
-def create_files():
+
+def load_files():
     open(SEEN_FILE, 'a+').close()
     open(SERVERS_FILE, 'a+').close()
     open(SCAN_FILE, 'a+').close()
+        
+    # create seen and servers
+    with open(SEEN_FILE, 'r') as file:
+        for line in file:
+            seen.add(line.strip())
+    with open(SCAN_FILE, 'r') as file:
+        for line in file:
+            if line.startswith('#'):
+                continue
+            spl = line.split(' ')
+            port = spl[2]
+            ip = spl[3]
+            if ip.strip() in seen:
+                continue
+            scan_list.append((ip, port))
     
+def save_new_data():
+    global new_seen
+    global found_servers
+    if len(new_seen) > 0:
+        with open(SEEN_FILE, 'a+') as fseen:
+            fseen.writelines(new_seen)
+            new_seen = []
+    if len(found_servers) > 0:
+        with open(SERVERS_FILE, 'a+') as fserver:
+            fserver.writelines(found_servers)
+            found_servers = []
+                    
+
 
 def scan_ip(target):
-    ms = minestat.MineStat(address=target[0], port=int(target[1]), timeout=TIMEOUT, query_protocol=minestat.SlpProtocols.JSON)
-    
+    new_seen.append(target[0] + '\n')
+    try:
+        ms = minestat.MineStat(address=target[0], port=int(target[1]), timeout=TIMEOUT, query_protocol=minestat.SlpProtocols.ALL)
+    except:
+        return
     res = ""
     if ms.online:
         res += (f"{target[0]}\t")
-        res += ('%s\t%s/%s\t' % (ms.version, ms.current_players, ms.max_players))
+        res += ('((%s))\t%s/%s\t' % (ms.version, ms.current_players, ms.max_players))
         res += ('%s\t' % ms.slp_protocol)
         #res.append('\tMOTD: %s\n' % ms.motd)
         res += ('%sms\n' % ms.latency)
         if ms.current_players != 0:
             print(res)
-        return res
-    else:
-        return None
+        found_servers.append(res)
+        found += 1
+
+def batch_runner(pool, targets: List[Tuple[str, int]]):
+    for i in range(0, len(targets), THREADS):
+        print(f'Batch: {i}-{i+THREADS}')
+        pool.map(scan_ip, targets[i:i+THREADS])
+        save_new_data()
+
+
+def cleanup():
+    pass
 
 def run():
     print("Starting")
-    create_files()
+    load_files()
     # init threadpool
     pool = ThreadPool(THREADS)
-    
-    # create seen and servers
-    seen = set()
-    with open(SEEN_FILE, 'a+') as f: 
-        pass    # Create file in case it is not created
-    with open(SERVERS_FILE, 'a+'):
-        pass
-    with open(SEEN_FILE, 'r') as file:
-        for line in file:
-            seen.add(line.strip())
-    
-    # set up out
-    outf = open(SEEN_FILE, mode='a+')
-    
-    cnt = 0
-    found = 0
-    targets = []
-    
-    def run_batch(args, out_file):
-        found = 0
-        # run batch of THREADS
-        res = pool.map(scan_ip, args)
-        # print(f'Completed batch {(cnt // THREADS)}')
-        with open(SERVERS_FILE, 'a+') as servers:
-            for res_out in res:
-                if res_out:
-                    found += 1
-                    servers.write(res_out)
-            
-            servers.flush()
-        
-        # flush seen ips to the seen file
-        for ip, port in args:
-            out_file.write(ip + '\n')
-            
-        out_file.flush()
-        
-        return found
-                
-    with open(SCAN_FILE, 'r') as file:
-        for line in file:
-            if cnt % THREADS == 0 and cnt != 0:
-                res = run_batch(targets, outf)
-                found += res
-                targets = []
-                
-            if line.startswith('#'):
-                continue
-            
-            spl = line.split(' ')
-            port = spl[2]
-            ip = spl[3]
-            
-            if ip.strip() in seen:
-                continue
-            
-            targets.append((ip, port))
-            cnt += 1
-    
-    # leftover batch
-    res = run_batch(targets, outf)
-    found += res
-
-    def cleanup():
-        outf.close()
+    batch_runner(pool, scan_list)
 
     atexit.register(cleanup)
     print(f"Found {found} servers")
