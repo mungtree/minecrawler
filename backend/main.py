@@ -1,6 +1,5 @@
 from set_env import setup_env
 from app.db.queries.IP import get_server_by_ip_and_port
-
 setup_env()
 
 from app.main import app as core_app  # noqa: E402
