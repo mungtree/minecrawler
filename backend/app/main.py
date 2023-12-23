@@ -6,7 +6,6 @@ from app.internal.helpers.client_errors import method_not_allowed, not_found
 from flask_migrate import Migrate
 from google.cloud.sql.connector import Connector, IPTypes
 from flask_cors import CORS
-
 from app.db import mutations, queries
 from app.routes.apikey import apikey_blueprint
 
@@ -69,5 +68,4 @@ def gate_check():
 
 app.register_error_handler(404, not_found)
 app.register_error_handler(405, method_not_allowed)
-
 app.register_blueprint(apikey_blueprint)

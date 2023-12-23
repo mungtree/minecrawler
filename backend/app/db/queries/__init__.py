@@ -1,1 +1,1 @@
-from . import ApiKey, IP
+from . import IP, ApiKeyQuery
