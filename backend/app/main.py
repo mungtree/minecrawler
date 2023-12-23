@@ -6,10 +6,11 @@ from app.internal.helpers.client_errors import method_not_allowed, not_found
 from flask_migrate import Migrate
 from google.cloud.sql.connector import Connector, IPTypes
 from flask_cors import CORS
-from app.db.queries.IP import get_server_by_ip_and_port, get_top_servers
-from app.db.mutations.mutate_ip import add_ip
-# Python Connector database connection function
 
+from app.db import mutations, queries
+
+
+# Python Connector database connection function
 def getconn():
     with Connector() as connector:
         conn = connector.connect(
@@ -44,21 +45,19 @@ def exit_server():
 
 @app.route("/")
 def main():
-    res = get_server_by_ip_and_port('10.0.0.2', 8888)
+    res = queries.IP.get_server_by_ip_and_port('10.0.0.2', 8888)
     return res.as_json
 
 @app.route("/add/<ip>")
 def addIP(ip):
     print(f"Attempting to add IP: {ip}")
-    return add_ip(ip)
+    return mutations.IP.add_ip(ip)
 
 @app.route("/get")
 def getIPs():
-    return get_top_servers(5)
+    return queries.IP.get_top_servers(5)
 
     
-
-
 reset_timeout = Timeout(6000, exit_server)
 reset_timeout.start()
 

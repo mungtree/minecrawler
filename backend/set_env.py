@@ -11,6 +11,5 @@ def setup_env() -> None:
             js: dict = load(f)
             environ.update(js)
 
-
 del join
 del getcwd
