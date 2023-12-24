@@ -49,11 +49,6 @@ def main():
     res = queries.IP.get_server_by_ip_and_port('10.0.0.2', 8888)
     return res.as_json
 
-@app.route("/add/<ip>")
-def addIP(ip):
-    print(f"Attempting to add IP: {ip}")
-    return mutations.IP.add_ip(ip)
-
 @app.route("/get")
 def getIPs():
     return queries.IP.get_top_servers(5)

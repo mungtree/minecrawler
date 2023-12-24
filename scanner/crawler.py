@@ -24,7 +24,6 @@ def scan_ip(target):
         res += (f"{target[0]}\t")
         res += ('%s\t%s/%s\t' % (ms.version, ms.current_players, ms.max_players))
         res += ('%s\t' % ms.slp_protocol)
-        #res.append('\tMOTD: %s\n' % ms.motd)
         res += ('%sms\n' % ms.latency)
         if ms.current_players != 0:
             print(res)

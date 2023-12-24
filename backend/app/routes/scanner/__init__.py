@@ -13,4 +13,3 @@ def scanner_add():
         return jsonify({'error': 'IP is a required field'}, 400)
     ip = IP(**data)
     return mutations.IP.add_ip_obj(ip)
-
