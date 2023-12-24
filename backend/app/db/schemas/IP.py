@@ -18,7 +18,7 @@ class IP(db.Model):
         Port: int = 25565,
         Version: str = 'N/A',
         PlayerActive: int = 0,
-        UpCount: int = 0,
+        UpCount: int = 1,
         Whitelisted: bool | None = None
     ):
         self.IP = IP

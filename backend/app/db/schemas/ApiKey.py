@@ -27,3 +27,6 @@ class ApiKey(db.Model):
             "apikey": self.apikey,
             "admin": self.admin
         }
+    def __repr__(self) -> str:
+        return repr(f"[{self.id}]-self.apikey")
+    
