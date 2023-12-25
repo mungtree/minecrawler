@@ -3,7 +3,6 @@ import GithubProvider from "next-auth/providers/github"
 
 const handler = NextAuth({
     providers: [
-        
     ]
 })
 
