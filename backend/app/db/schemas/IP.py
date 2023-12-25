@@ -1,4 +1,5 @@
 import json
+import copy
 from sqlalchemy.dialects.postgresql import TEXT
 from ..base import db
 
@@ -27,6 +28,14 @@ class IP(db.Model):
         self.PlayerActive = PlayerActive
         self.UpCount = UpCount
         self.Whitelisted = Whitelisted
+
+    def as_dict(self):
+        data = copy.deepcopy(self.__dict__)
+        try:
+            data.pop('_sa_instance_state')
+        except:
+            pass
+        return data
 
     @property
     def as_json(self):
