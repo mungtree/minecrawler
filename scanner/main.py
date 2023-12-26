@@ -1,10 +1,30 @@
-from scan.scanner import MC_Finder
-from models import models
+import threading
 import asyncio
 import time
 
+from scan.scanner import MC_Finder
+from server import server
+from server.state import SharedState
+
+from models import models
+
+
+
+
+
+async def crawler_main(state: SharedState):
+    while True:
+        pmsg = state.get('pmsg')
+        print(pmsg)
+        time.sleep(1)
+
+
 async def main():
-    mcfinder = MC_Finder()
-    finder_task = asyncio.create_task(mcfinder.run())
-    
+    # Use shared state to read variables between Flask and Scanner
+    state = SharedState()
+    server.start_server(state)
+    await crawler_main(state)
+
+ 
+
 asyncio.run(main())
