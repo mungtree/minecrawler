@@ -22,13 +22,13 @@ async def main():
     # Use shared state to read variables between Flask and Scanner
     state = SharedState()
 
-    scanner = masscan.MasScanner()
-    scanner.start()
-    time.sleep(3)
-    scanner.stop()
+    # scanner = masscan.MasScanner()
+    # scanner.start()
+    # time.sleep(3)
+    # scanner.stop()
 
 
-    # server.start_server(state)
-    # await crawler_main(state)
+    server.start_server(state)
+    await crawler_main(state)
 
 asyncio.run(main())
