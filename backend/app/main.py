@@ -62,7 +62,6 @@ def gate_check():
     reset_timeout.restart()
     pass
 
-
 app.register_error_handler(404, not_found)
 app.register_error_handler(405, method_not_allowed)
 app.register_blueprint(routes.apikey.blueprint)
