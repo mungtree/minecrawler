@@ -4,7 +4,7 @@ from multiprocessing.pool import ThreadPool
 
 import minestat
 
-from settings import ScanSettings
+from settings import MCFindSettings
 from models.models import ServerStat
 
 
@@ -31,11 +31,11 @@ class MC_Finder():
 
     def __init__(self, scan_file = None, seen_file = None, result_file = None):
         if scan_file is None:
-            scan_file = ScanSettings.SCAN_FILE
+            scan_file = MCFindSettings.SCAN_FILE
         if seen_file is None:
-            seen_file = ScanSettings.SEEN_FILE
+            seen_file = MCFindSettings.SEEN_FILE
         if result_file is None:
-            result_file = ScanSettings.RESULTS_FILE
+            result_file = MCFindSettings.RESULTS_FILE
 
         self.scan_file = scan_file
         self.seen_file = seen_file
@@ -84,7 +84,7 @@ class MC_Finder():
         return seen
     
     async def run(self):
-        pool = ThreadPool(ScanSettings.THREADS)
+        pool = ThreadPool(MCFindSettings.THREADS)
         print("Beginning Scanner")
         for idx, result in enumerate(pool.imap_unordered(self.scan_ip, self.targets)):
             self.completed = idx
@@ -94,7 +94,7 @@ class MC_Finder():
             self.found_servers.append(result)
             self.current_found.append(str(result) + '\n')
             
-            if idx != 0 and idx % ScanSettings.CHUNK_SIZE == 0:
+            if idx != 0 and idx % MCFindSettings.CHUNK_SIZE == 0:
                 self.file_dump()
 
             if result.online > 0:
@@ -118,8 +118,8 @@ class MC_Finder():
         self.current_seen.append(target[0] + '\n')
         try:
             ms = minestat.MineStat(address=target[0], port=int(target[1]), 
-                                   timeout=ScanSettings.TIMEOUT, 
-                                   query_protocol=ScanSettings.SLP_PROTOCOL)
+                                   timeout=MCFindSettings.TIMEOUT, 
+                                   query_protocol=MCFindSettings.SLP_PROTOCOL)
         except:
             return None
         if ms.online:
