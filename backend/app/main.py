@@ -46,8 +46,8 @@ def exit_server():
 
 @app.route("/")
 def main():
-    res = queries.IP.get_server_by_ip_and_port('10.0.0.2', 8888)
-    return res.as_json
+    # res = queries.IP.get_server_by_ip_and_port('10.0.0.2', 8888)
+    return "Hello!"
 
 @app.route("/get")
 def getIPs():

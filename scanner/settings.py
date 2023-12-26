@@ -28,3 +28,5 @@ class MCFindSettings():
 
 class ENV_VARS():
     SUDO_PW = os.environ.get('SUDO_PASSWORD')
+    BACKEND_IP = os.environ.get('BACKEND_CONN')
+    BACKEND_PORT = os.environ.get('BACKEND_PORT')

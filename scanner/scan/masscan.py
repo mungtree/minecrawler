@@ -18,17 +18,6 @@ def remove_seen():
     shutil.copy(MassScanSettings.GEN_EXCLUDE_FILE, MassScanSettings.BASE_EXCLUDE_FILE)
     open(MassScanSettings.SEEN_FILE, 'w+').close()
 
-def do_scan():
-    # res = subprocess.Popen(MassScanSettings.SCAN_CMD, shell=True)
-    # print(ENV_VARS.SUDO_PW)
-    cmd1 = subprocess.Popen(['echo',ENV_VARS.SUDO_PW], stdout=subprocess.PIPE)
-    cmd2 = subprocess.Popen('sudo sleep 2 && echo hello', shell=True, stdin=cmd1.stdout, stdout=subprocess.PIPE)
-
-    while (cmd2.poll() is None):
-        print('spin')
-        time.sleep(1)
-    pass
-
 def sudo_cmd(cmd) -> subprocess.Popen:
     cmd1 = subprocess.Popen(['echo',ENV_VARS.SUDO_PW], stdout=subprocess.PIPE)
     cmd2 = subprocess.Popen(cmd, shell=True, stdin=cmd1.stdout, stdout=subprocess.PIPE)
