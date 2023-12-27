@@ -164,3 +164,7 @@ scan.txt
 scan.xml
 seen.txt
 servers.txt
+*/node_modules/
+*/.next/
+.next/
+node_modules/
