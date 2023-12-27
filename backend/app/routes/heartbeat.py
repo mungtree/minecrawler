@@ -14,9 +14,9 @@ def heartbeat_default():
     #   Available, UUID, Timestamp
     data = request.json
     hbpost = HeartbeatPost(*data)
+
     
     print(data)
-
     return data
 
 

@@ -61,8 +61,9 @@ class HeartbeatPost():
 class HeartbeatResponse():
     uuid: str
     timestamp: int
-    task: Dict[str, Any] | None 
-    def __init__(self, uuid: str, timestamp: int = None, task: Dict[str, Any] = None):
+    task: ScannerTask | None
+    task_dict: Dict[str, Any]
+    def __init__(self, uuid: str, timestamp: int = None, task: ScannerTask = None):
         self.uuid = uuid
         
         if timestamp is None:
@@ -70,14 +71,19 @@ class HeartbeatResponse():
 
         self.timestamp = timestamp
         self.task = task
+        if task:
+            self.task_dict = self.task.as_dict
+        else:
+            self.task_dict = None
     
     @property
     def as_jsonstr(self):
+
         res = jsonify(
             {
                 'uuid': self.uuid,
                 'timestamp': self.timestamp,
-                'task': self.task
+                'task': self.task_dict
             }
         )
         return res

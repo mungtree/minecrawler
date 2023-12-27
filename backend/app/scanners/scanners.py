@@ -12,7 +12,7 @@ class Scanner():
     current_task: ScannerTask
     previous_task: ScannerTask
 
-    def __init__(self, uuid: str, last_ping: int | None = None):
+    def __init__(self, uuid: str, current_task: ScannerTask, previous_task: ScannerTask, last_ping: int | None = None):
         self.uuid = uuid
         
         if last_ping is None:
@@ -20,29 +20,8 @@ class Scanner():
 
         self.last_ping = last_ping
         self.complete = True
-        self.current_task = None
-        self.previous_task = None
-
-
-    def heartbeat_get(self):
-        # If completed update current task to previous task
-        # Otherwise, just continue onwards
-        pass
-
-
-    def heartbeat_reply(self, timestamp: int) -> str:
-        """ Return JSON string to reply to the heartbeat """
-        self.last_ping = datetime.fromtimestamp(timestamp)
-        # Can either keep resending task even if not complete
-        # Can send task if complete is false
-
-    # Set this scanner's task
-    def set_task(self, task: ScannerTask) -> bool:
-        if (self.complete == False):
-            return False
-        if self.current_task is not None:
-            self.previous_task = self.current_task
-        self.current_task = task
+        self.current_task = current_task
+        self.previous_task = previous_task
 
 
 
