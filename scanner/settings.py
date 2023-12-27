@@ -27,6 +27,7 @@ class MCFindSettings():
     SLP_PROTOCOL: SlpProtocols = SlpProtocols.JSON
 
 class ENV_VARS():
+    API_KEY = os.environ.get('API_KEY')
     SUDO_PW = os.environ.get('SUDO_PASSWORD')
     BACKEND_IP = os.environ.get('BACKEND_CONN')
     BACKEND_PORT = os.environ.get('BACKEND_PORT')

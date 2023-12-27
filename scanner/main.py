@@ -19,7 +19,7 @@ async def crawler_main():
 
 
 async def main():
-    scanner_uuid = uuid.uuid4()
+    scanner_uuid = str(uuid.uuid4())
     mcfinder = MCFinder()
     masscan = MasScanner()
     
@@ -30,5 +30,5 @@ async def main():
 
     while True:
         await asyncio.sleep(5)
-
+    
 asyncio.run(main())

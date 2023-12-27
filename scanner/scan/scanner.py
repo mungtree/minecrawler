@@ -94,11 +94,16 @@ class Scanner():
         self.__previous_task = self.__current_task
         self.__current_task = new_task    
 
+    def curr_task_type(self) -> TaskType:
+        return self.__current_task.type
+    
+    def prev_task_type(self) -> TaskType:
+        return self.__previous_task.type
 
-    def get_current_task(self) -> ScannerTask:
+    def deep_current_task(self) -> ScannerTask:
         return self.__current_task.__deepcopy__()
 
-    def get_previous_task(self) -> ScannerTask:
+    def deep_previous_task(self) -> ScannerTask:
         return self.__previous_task.__deepcopy__()
     
     def __repr__(self) -> str:
@@ -113,16 +118,6 @@ class Scanner():
                 Complete:      {3}  
               '''.format(*args))
         
-    
-    def get_heartbeat(self) -> Dict[str, Any]:
-        data = {
-            'uuid': self.uuid,
-            'timestamp': int(time.time()),
-            'complete': self.__is_complete,
-            'task': self.get_current_task().type.value,
-        }
-        return data
-
     def is_complete(self):
         if self.current_task_interface is None:
             return True
