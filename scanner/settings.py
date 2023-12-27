@@ -9,7 +9,7 @@ class MassScanSettings():
     GEN_EXCLUDE_FILE: str = './scan/files/gen_exclude.txt'
     SEEN_FILE: str = './scan/files/seen.txt'
 
-    MAX_RATE: int = 1000
+    MAX_RATE: int = 100
     SCAN_OUTPUT_FILE: str = './scan/files/scan.txt'
     EXTRA_ARGS: str = '-e tun0'
     SCAN_PORT: int = 25565

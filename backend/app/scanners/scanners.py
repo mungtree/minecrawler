@@ -4,9 +4,9 @@ from typing import List
 import time
 
 
-class TaskType():
+class TaskType(Enum):
     EXIT = -1
-    PAUSE = 0
+    IDLE = 0
     MASSCAN = 1
     MCFINDER = 2
     DBUPDATE = 3
@@ -73,7 +73,6 @@ class Scanner():
 
 
     def heartbeat_get(self):
-        
         # If completed update current task to previous task
         # Otherwise, just continue onwards
         pass
