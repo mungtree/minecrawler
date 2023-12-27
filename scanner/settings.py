@@ -9,7 +9,7 @@ class MassScanSettings():
     GEN_EXCLUDE_FILE: str = './scan/files/gen_exclude.txt'
     SEEN_FILE: str = './scan/files/seen.txt'
 
-    MAX_RATE: int = 1000
+    MAX_RATE: int = 100
     SCAN_OUTPUT_FILE: str = './scan/files/scan.txt'
     EXTRA_ARGS: str = '-e tun0'
     SCAN_PORT: int = 25565
@@ -27,4 +27,7 @@ class MCFindSettings():
     SLP_PROTOCOL: SlpProtocols = SlpProtocols.JSON
 
 class ENV_VARS():
+    API_KEY = os.environ.get('API_KEY')
     SUDO_PW = os.environ.get('SUDO_PASSWORD')
+    BACKEND_IP = os.environ.get('BACKEND_CONN')
+    BACKEND_PORT = os.environ.get('BACKEND_PORT')

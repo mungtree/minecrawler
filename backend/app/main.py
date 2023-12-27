@@ -46,8 +46,8 @@ def exit_server():
 
 @app.route("/")
 def main():
-    res = queries.IP.get_server_by_ip_and_port('10.0.0.2', 8888)
-    return res.as_json
+    # res = queries.IP.get_server_by_ip_and_port('10.0.0.2', 8888)
+    return "Hello!"
 
 @app.route("/get")
 def getIPs():
@@ -66,3 +66,4 @@ app.register_error_handler(404, not_found)
 app.register_error_handler(405, method_not_allowed)
 app.register_blueprint(routes.apikey.blueprint)
 app.register_blueprint(routes.scanner.blueprint)
+app.register_blueprint(routes.heartbeat.blueprint)

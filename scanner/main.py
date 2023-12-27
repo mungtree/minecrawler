@@ -1,34 +1,34 @@
-import threading
 import asyncio
 import time
+import uuid
 
-from scan.mcfinder import MC_Finder
-from scan import masscan
-from server import server
-from server.state import SharedState
+from scan.mcfinder import MCFinder
+from scan.masscan import MasScanner
+from scan.scanner import Scanner
+from heartbeat.heartbeat import HearbeatHandler 
 
 
 
 from models import models
 
-async def crawler_main(state: SharedState):
+async def crawler_main():
     while True:
-        pmsg = state.get('pmsg')
+        pmsg = 'hello'
         print(pmsg)
         time.sleep(1)
 
 
 async def main():
-    # Use shared state to read variables between Flask and Scanner
-    state = SharedState()
+    scanner_uuid = str(uuid.uuid4())
+    mcfinder = MCFinder()
+    masscan = MasScanner()
+    
+    scanner = Scanner(scanner_uuid, masscan, mcfinder)
+    handler = HearbeatHandler(scanner)
+    asyncio.create_task(handler.run())
 
-    # scanner = masscan.MasScanner()
-    # scanner.start()
-    # time.sleep(3)
-    # scanner.stop()
 
-
-    server.start_server(state)
-    await crawler_main(state)
-
+    while True:
+        await asyncio.sleep(5)
+    
 asyncio.run(main())
