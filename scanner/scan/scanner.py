@@ -5,32 +5,9 @@ import time
 
 from .mcfinder import MCFinder
 from .masscan import MasScanner
-from .taskinterface import TaskInterface
+from .taskinterface import TaskInterface, ScannerTask, TaskType
 # Main Scanner
 
-class TaskType(Enum):
-    EXIT = -1
-    IDLE = 0
-    MASSCAN = 1
-    MCFINDER = 2
-    DBUPDATE = 3
-    BOTJOIN = 4
-    REFIND = 5
-
-class ScannerTask():
-    type: TaskType
-    params: Dict[str, Any]
-    def __init__(self, type: TaskType, params: Dict[str, Any] = {}):
-        self.type = type
-        self.params = params
-    @property
-    def as_json(self):
-        return {
-            "Type": self.type,
-            "Params": self.params
-        }
-    def __deepcopy__(self):
-        return ScannerTask(self.type, copy.deepcopy(self.params))
 
     
 
@@ -38,7 +15,6 @@ class ScannerTask():
 
 class Scanner():
     uuid: str
-    
     current_task_interface: TaskInterface
     masscanner: MasScanner | TaskInterface
     mcfinder: MCFinder | TaskInterface
@@ -84,9 +60,9 @@ class Scanner():
                     self.masscanner.start()
                 return True
     
-    async def exit_task(self):
+    def exit_task(self):
         if self.current_task_interface is not None:
-            await self.current_task_interface.stop()
+            self.current_task_interface.stop()
         self.current_task_interface = None
 
 
@@ -125,6 +101,12 @@ class Scanner():
             self.current_task_interface = None
             print("COMPLETE: Setting to IDLE")
             self.set_task(ScannerTask(TaskType.IDLE))
+    
+    def get_heartbeat_info(self) -> str:
+        if self.current_task_interface is None:
+            return "N/A"
+        return self.current_task_interface.heartbeat()
+    
 
     
         

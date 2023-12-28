@@ -1,4 +1,15 @@
+import copy
 from typing import List, Dict, Any
+from enum import Enum
+
+
+class HeartbeatType():
+    PING = 'PING'
+    INIT = 'INIT'
+    EXIT = 'EXIT'
+    RESET = 'RESET'
+    OK = 'OK'
+    
 
 class TaskInterface():
     def start(args: List[str]):
@@ -17,5 +28,29 @@ class TaskInterface():
     def is_complete() -> bool:
         """ Is this task complete? """
         pass
+
+class TaskType(Enum):
+    EXIT = -1
+    IDLE = 0
+    MASSCAN = 1
+    MCFINDER = 2
+    DBUPDATE = 3
+    BOTJOIN = 4
+    REFIND = 5
+
+class ScannerTask():
+    type: TaskType
+    params: Dict[str, Any]
+    def __init__(self, type: TaskType, params: Dict[str, Any] = {}):
+        self.type = type
+        self.params = params
+    @property
+    def as_json(self):
+        return {
+            "Type": self.type,
+            "Params": self.params
+        }
+    def __deepcopy__(self):
+        return ScannerTask(self.type, copy.deepcopy(self.params))
         
 

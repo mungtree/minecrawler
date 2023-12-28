@@ -9,8 +9,6 @@ from settings import MCFindSettings
 from models.models import ServerStat
 from .taskinterface import TaskInterface
 
-
-
 # Masscan Runner
 
 # Minecraft Pinger
@@ -116,7 +114,6 @@ class MCFinder(TaskInterface):
         self.__is_complete = True
 
 
-
     def file_dump(self):
         if len(self.current_found) > 0:
             with open(self.result_file, 'a+') as file:
@@ -126,6 +123,7 @@ class MCFinder(TaskInterface):
             with open(self.seen_file, 'a+') as file:
                 file.writelines(self.current_seen)
                 self.current_seen.clear()
+
 
     def scan_ip(self, target) -> ServerStat | None:
         if (self.__stop_flag):
@@ -155,7 +153,8 @@ class MCFinder(TaskInterface):
     
     def is_complete(self) -> bool:
         return self.__is_complete    
-
-
-
-
+    
+    def heartbeat(self) -> str:
+        if self.is_complete():
+            return f"Complete. Found: {len(self.current_found)} - Total: {len(self.targets)}"
+        return f"In progress. Found: {len(self.current_found)} - Progress: {self.completed}/{len(self.targets)}"

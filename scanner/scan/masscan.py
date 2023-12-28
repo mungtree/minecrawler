@@ -24,7 +24,7 @@ def remove_seen():
 
 def sudo_cmd(cmd) -> subprocess.Popen:
     cmd1 = subprocess.Popen(['echo',ENV_VARS.SUDO_PW], stdout=subprocess.PIPE)
-    cmd2 = subprocess.Popen(cmd, shell=True, stdin=cmd1.stdout, stdout=subprocess.PIPE)
+    cmd2 = subprocess.Popen(cmd.split(' '), shell=False, stdin=cmd1.stdout, stdout=subprocess.PIPE)
     return cmd2
 
 
@@ -44,7 +44,6 @@ class MasScanner(TaskInterface):
 
     def start(self, duration: int = 30):
         self.duration = duration
-
         print(MassScanSettings.SCAN_CMD)
         self.scan_cmd = sudo_cmd(MassScanSettings.SCAN_CMD)
         self.start_time = int(time.time())
@@ -77,11 +76,19 @@ class MasScanner(TaskInterface):
     async def poll(self):
         while self.start_time + self.duration > time.time():
             await asyncio.sleep(2)
+            if self.scan_cmd.poll() is not None:
+                break
         print("Stopping Masscan")
         self.stop()
     
     def is_complete(self) -> bool:
         return self.__is_complete
+
+    def heartbeat(self) -> str:
+        if self.__is_complete:
+            return "Masscan - Complete"
+        return "Masscan - [{0}/{1}]".format(int(time.time()) - self.start_time, self.duration)
+
 
     def __repr__(self):
         if self.__is_complete:
