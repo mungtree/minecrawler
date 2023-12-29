@@ -25,22 +25,8 @@ async def main():
     mc_rescanner = MCRescanner()    
 
 
-    # scanner = Scanner(scanner_uuid, masscan, mcfinder)
-    # handler = HearbeatHandler(scanner)
-    # asyncio.create_task(handler.run())
-
-    masscan.start(300)
-    while not masscan.is_complete():
-        await asyncio.sleep(5)
-    mcfinder.start()
-    while not mcfinder.is_complete():
-        await asyncio.sleep(5)
-    mc_rescanner.start()
-
-
-
-    while not mc_rescanner.is_complete():
-        # mcfinder.heartbeat()
-        await asyncio.sleep(30)
+    scanner = Scanner(scanner_uuid, masscan, mcfinder)
+    handler = HearbeatHandler(scanner)
+    await handler.run()
     
 asyncio.run(main())

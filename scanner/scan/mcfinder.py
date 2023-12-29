@@ -110,6 +110,8 @@ class MCFinder(TaskInterface):
             if result.online > 0:
                 print(str(result))
 
+            await asyncio.sleep(0) # Yield control
+
         self.file_dump()    # Dump out remaining into file
         self.__is_complete = True
 
