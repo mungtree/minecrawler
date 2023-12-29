@@ -1,35 +1,20 @@
 from datetime import datetime
 from enum import Enum
-from typing import List
+from typing import List, Dict
+
 import time
-from app.scanners.objects import ScannerTask, TaskType, HeartbeatResponse, HeartbeatPost
+from app.scanners.objects import ScannerTask, TaskType, HeartbeatResponse, HeartbeatPost, HeartbeatType
+from app.db.schemas.Scanner import ScannerModel
+from app.db import mutations
+from app.db import queries
 
-
-class Scanner():
-    uuid: str
-    last_ping: datetime
-    complete: bool
-    current_task: ScannerTask
-    previous_task: ScannerTask
-
-    def __init__(self, uuid: str, current_task: ScannerTask, previous_task: ScannerTask, last_ping: int | None = None):
-        self.uuid = uuid
-        
-        if last_ping is None:
-            last_ping = time.time()
-
-        self.last_ping = last_ping
-        self.complete = True
-        self.current_task = current_task
-        self.previous_task = previous_task
 
 
 
 class ScannerManager():
-    def __init__():
-        pass
 
-    def onHeartbeat():
+    @staticmethod
+    def onHeartbeat(hb: HeartbeatPost) -> HeartbeatResponse:
         """
             {
                 uuid
@@ -37,4 +22,27 @@ class ScannerManager():
                 completed
             }
         """
+        match hb.type:
+            case HeartbeatType.INIT:
+                return ScannerManager._add_scanner(hb)
+            case _:
+                return ScannerManager._unknown_heartbeat(hb)
+
+    @staticmethod
+    def _set_routine():
         pass
+    @staticmethod
+    def _add_scanner(hb: HeartbeatPost) -> HeartbeatResponse:
+        obj = ScannerModel.from_heartbeat_post(hb)
+        mutations.ScannerObj.add_scanner_obj(obj)
+        return HeartbeatResponse.init_response(hb.uuid)
+    @staticmethod
+    def _remove_scanner(uuid: str) -> bool:
+        pass
+    @staticmethod
+    def _reset_scanner(uuid: str):
+        pass
+    @staticmethod
+    def _unknown_heartbeat(hb: HeartbeatPost) -> HeartbeatResponse:
+        ScannerManager._add_scanner(hb)
+        return HeartbeatResponse.ok_response(hb.uuid)

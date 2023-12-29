@@ -12,7 +12,7 @@ def add_ip_obj(ip: IP):
 
 
 def addmany_ip_obj(ips: List[IP]):
-    # If dulpicate, we ignore. Need to use session execute to avoid adding 1 by 1
+    # If duplicate, we ignore. Need to use session execute to avoid adding 1 by 1
     iplist = [ip.as_dict() for ip in ips]
     db.session.execute(insert(IP).values(iplist).prefix_with('IGNORE'))
     commit()
