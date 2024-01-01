@@ -1,6 +1,6 @@
 from flask import Flask
 from app.set_timeout import Timeout
-from app.db import db, init_nextpool
+from app.db import db
 from app.internal.constants import DBNAME, DBNAME_NEXTJS, USER_NAME, CONNECTION, PASSWORD
 from app.internal.helpers.client_errors import method_not_allowed, not_found
 from flask_migrate import Migrate
@@ -48,9 +48,15 @@ app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {
     "creator": getconn
 }
 
-db.init_app(app)
-init_nextpool(getnextjsconn)
+app.config['SQLALCHEMY_BINDS'] = {
+    "nextjs": {
+        "url": "mysql+pymysql://", 
+        "creator": getnextjsconn
+    }
+}
 
+
+db.init_app(app)
 
 Migrate(app, db)
 
