@@ -1,7 +1,7 @@
 from flask import Flask
 from app.set_timeout import Timeout
-from app.db import db
-from app.internal.constants import DBNAME, USER_NAME, CONNECTION, PASSWORD
+from app.db import db, init_nextpool
+from app.internal.constants import DBNAME, DBNAME_NEXTJS, USER_NAME, CONNECTION, PASSWORD
 from app.internal.helpers.client_errors import method_not_allowed, not_found
 from flask_migrate import Migrate
 from google.cloud.sql.connector import Connector, IPTypes
@@ -9,6 +9,7 @@ from flask_cors import CORS
 from app.db import mutations, queries
 from app.db.schemas.Scanner import ScannerModel
 from app import routes
+import sqlalchemy
 
 
 
@@ -21,9 +22,22 @@ def getconn():
             user=USER_NAME,
             password=PASSWORD,
             db=DBNAME,
-            ip_type= IPTypes.PUBLIC
+            ip_type= IPTypes.PUBLIC 
         )
         return conn
+
+def getnextjsconn():
+    with Connector() as connector:
+        conn = connector.connect(
+            CONNECTION,
+            "pymysql",
+            user=USER_NAME,
+            password=PASSWORD,
+            db=DBNAME_NEXTJS,
+            ip_type= IPTypes.PUBLIC 
+        )
+        return conn
+
     
 app = Flask(__name__)  # noqa: F811
 CORS(app, resources={r"/*": {"origins": "http://localhost:3000"}})
@@ -35,6 +49,9 @@ app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {
 }
 
 db.init_app(app)
+init_nextpool(getnextjsconn)
+
+
 Migrate(app, db)
 
 with app.app_context():

@@ -1,8 +1,9 @@
+from typing import List
 import json
 import copy
 from sqlalchemy import BIGINT, TEXT, JSON
-from ..base import db
-from app.scanners.objects import HeartbeatPost
+from app.db import db
+from app.scanners.objects import HeartbeatPost, ScannerTask
 
 class ScannerModel(db.Model):
     __tablename__ = 'Scanners'
@@ -43,3 +44,10 @@ class ScannerModel(db.Model):
         except:
             pass
         return data
+
+    # TODO: Parses routine into a task array 
+    def get_routine_arr(self) -> List[ScannerTask]:
+        if self.routine is None:
+            return []
+        routine_json = json.loads(self.routine)
+        print(routine_json)
