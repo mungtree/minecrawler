@@ -52,9 +52,11 @@ class ScannerManager():
     @staticmethod
     def _remove_scanner(uuid: str) -> bool:
         pass
+    
     @staticmethod
     def _reset_scanner(uuid: str):
         pass
+
     @staticmethod
     def _unknown_heartbeat(hb: HeartbeatPost) -> HeartbeatResponse:
         ScannerManager._update_scanner(hb)
