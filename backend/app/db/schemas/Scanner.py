@@ -4,6 +4,7 @@ import copy
 from sqlalchemy import BIGINT, TEXT, JSON
 from app.db import db
 from app.scanners.objects import HeartbeatPost, ScannerTask
+from app.db import mutations
 
 class ScannerModel(db.Model):
     __tablename__ = 'Scanners'
@@ -15,7 +16,7 @@ class ScannerModel(db.Model):
     previous_task = db.Column(db.Integer, default=0)
     task_info = db.Column(TEXT, nullable=True, default='N/A')
     routine = db.Column(JSON, nullable=True, default=None)
-    routine_idx = db.Column(db.Integer, default=0)
+    routine_idx = db.Column(db.Integer, default=-1)
 
 
     def __init__(self, uuid: str, last_ping: int, complete: bool, 
@@ -51,3 +52,13 @@ class ScannerModel(db.Model):
             return []
         routine_json = json.loads(self.routine)
         print(routine_json)
+        return routine_json
+
+    # Modifies scanner controlled properties
+    def merge_from_hb(self, hb: HeartbeatPost):
+        self.previous_task = hb.previous_task
+        self.current_task = hb.current_task
+        self.complete = hb.complete
+        self.task_info = hb.task_info
+        self.last_ping = hb.timestamp
+        mutations.ScannerObj.add_scanner_obj(self)

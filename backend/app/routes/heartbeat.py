@@ -15,6 +15,5 @@ def heartbeat_default():
     # Query Body: HeartbeatPost
     data = request.json
     hbpost = HeartbeatPost(**data)
-    
     return ScannerManager.onHeartbeat(hbpost).as_json
 

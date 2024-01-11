@@ -9,4 +9,3 @@ def get_scanner(uuid: str) -> ScannerModel | None:
         return scanner
     except:
         return None
-    

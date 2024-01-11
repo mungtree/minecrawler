@@ -16,4 +16,5 @@ def add_scanner_obj(scanner_obj: ScannerModel):
 
 def clear_scanner_objs():
     num_deleted = ScannerModel.query.delete()
+    db.session.commit()
     print(f'Cleared {num_deleted} scanner objects.')

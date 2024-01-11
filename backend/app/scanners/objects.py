@@ -142,3 +142,7 @@ class HeartbeatResponse():
     @staticmethod
     def ok_response(uuid: str):
         return HeartbeatResponse(uuid=uuid, type=HeartbeatType.OK) 
+    
+    @staticmethod
+    def task_update_response(uuid: str, task: ScannerTask):
+        return HeartbeatResponse(uuid=uuid, type=HeartbeatType.PING, task=ScannerTask)

@@ -12,7 +12,6 @@ __NEED_KEY = "Please specify API Key"
 __NOT_ADMIN = "API Key not authorized"
 
 
-
 def apikey_auth(admin_level: int = 3):
     def _apikey_adminauth(fn):
         @wraps(fn)
@@ -25,7 +24,7 @@ def apikey_auth(admin_level: int = 3):
 
             if key is None:
                 return json_response({ "error": __INVALID_KEY }, 401)
-            
+
             if key.admin < admin_level:
                 return json_response({ "error": __NOT_ADMIN}, 403)
             return fn(*args, **kwargs) 
